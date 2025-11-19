@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    category: "Residential Cement Work",
+    items: [
+      "Driveways",
+      "Patios",
+      "Sidewalks",
+      "Garage floors",
+      "Foundation work",
+      "Decorative concrete"
+    ]
+  },
+  {
+    category: "Commercial Cement Work",
+    items: [
+      "Parking lots",
+      "Loading docks",
+      "Warehouse floors",
+      "Commercial foundations",
+      "Curbs and gutters",
+      "ADA-compliant ramps"
+    ]
+  },
+  {
+    category: "Residential Flatwork",
+    items: [
+      "Walkways and paths",
+      "Pool decks",
+      "Outdoor living spaces",
+      "Stamped concrete",
+      "Concrete repairs",
+      "Exposed aggregate finishes"
+    ]
+  },
+  {
+    category: "Commercial Flatwork",
+    items: [
+      "Sidewalks and walkways",
+      "Retail entrance areas",
+      "Industrial slabs",
+      "Outdoor seating areas",
+      "Service yards",
+      "High-traffic surfaces"
+    ]
+  }
+];
+
+const contactInfo = {
+  phone: "719-799-8611",
+  email: "elichconstruction@outlook.com",
+  companyName: "Elich Construction Inc"
+};
+---
+
+<Layout title="Elich Construction Inc - Professional Concrete Services">
+    <div class="py-8">
+        <h1 class="mb-6">Elich Construction Inc</h1>
+        <p class="text-xl mb-10 text-gray-300">
+            Professional concrete and flatwork services for residential and commercial customers
+        </p>
+
+        <section class="mb-12">
+            <h2 class="mb-6">Our Services</h2>
+            
+            <div class="grid gap-6 md:grid-cols-2">
+                {services.map((service) => (
+                    <div class="p-6 rounded-lg bg-gray-800/50 border border-gray-700">
+                        <h3 class="text-xl font-semibold mb-3 text-primary">{service.category}</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            {service.items.map((item) => (
+                                <li>• {item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="mb-4">Why Choose Elich Construction?</h2>
+            <div class="space-y-4 text-gray-300">
+                <p>
+                    With years of experience in the concrete industry, Elich Construction Inc delivers quality workmanship 
+                    and reliable service for both residential and commercial projects.
+                </p>
+                <ul class="space-y-2 ml-4">
+                    <li>✓ Licensed and insured professionals</li>
+                    <li>✓ Quality materials and craftsmanship</li>
+                    <li>✓ Competitive pricing</li>
+                    <li>✓ Timely project completion</li>
+                    <li>✓ Free estimates</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <div class="p-8 rounded-lg bg-primary/10 border border-primary/30">
+                <h2 class="mb-4">Get a Free Estimate</h2>
+                <p class="text-gray-300 mb-6">
+                    Contact us today to discuss your concrete and flatwork needs. We serve both residential 
+                    and commercial customers with professional, reliable service.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href={`tel:${contactInfo.phone}`} class="btn btn-lg">Call {contactInfo.phone}</a>
+                        <a href={`mailto:${contactInfo.email}`} class="btn btn-lg">Email Us</a>
+                    </div>
+                    <div class="text-gray-300 text-center sm:text-left">
+                        <p class="font-semibold">Phone: <a href={`tel:${contactInfo.phone}`} class="text-primary hover:underline">{contactInfo.phone}</a></p>
+                        <p class="font-semibold">Email: <a href={`mailto:${contactInfo.email}`} class="text-primary hover:underline">{contactInfo.email}</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</Layout>
